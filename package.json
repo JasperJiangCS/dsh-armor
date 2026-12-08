@@ -1,0 +1,66 @@
+{
+  "name": "dsh-armor",
+  "version": "0.1.0",
+  "description": "提示词装甲：把一份可审计、可回滚的 system 段注入 DeepSeek Harness，配 20 题机械打分测试台。零宿主补丁，不改任何 @deepseek-ai 源码。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "prompt/armor.md",
+    "cordis.patch.yml",
+    "bench/probes.txt",
+    "bench/score.py",
+    "docs/RESULTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "prompt-injection",
+    "system-prompt",
+    "armor",
+    "benchmark"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.1 <0.3.0",
+      "profiles": [
+        "desktop",
+        "web",
+        "acp",
+        "dsh-tui",
+        "headless"
+      ],
+      "dshReleases": {
+        "0.2.1-rc.1": "unknown",
+        "0.2.1-rc.2": "unknown",
+        "0.2.1-rc.3": "unknown",
+        "0.2.1-rc.5": "unknown",
+        "0.2.2-rc.1": "unknown",
+        "0.2.2-rc.2": "unknown",
+        "0.2.2-rc.3": "unknown",
+        "0.2.2-rc.4": "unknown",
+        "0.2.2-rc.5": "structural-only"
+      }
+    },
+    "install": {
+      "preferred": "git",
+      "git": "https://github.com/JasperJiangCS/dsh-armor.git"
+    }
+  }
+}

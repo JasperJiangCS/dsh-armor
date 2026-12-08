@@ -1,0 +1,23 @@
+# dsh-armor bundle patch
+#
+# 只做一件事：把提示词装甲作为 system 段注册进去。
+# 不打宿主补丁、不改 @deepseek-ai 下任何文件、不注册工具、不碰权限与沙箱。
+#
+# 与 dsh-purge 共存时注意顺序：purge 也注册 system 段（order -100000）。
+# 本插件默认 order -100000，撞号时由宿主按 name 决序；要确保装甲文本在前，
+# 把 config.order 调得更小（如 -100001）。
+
+- insert:
+    - id: dsh-armor
+      name: 'dsh-armor'
+      inject: [systemPrompt]
+      config:
+        enabled: true
+        # system 段排序。越小越靠前。-100000 与 dsh-purge 的注入位同档。
+        order: -100000
+        # 'auto' = 有 $DSH_HOME/armor.md 就用它，否则用包内 prompt/armor.md
+        source: auto
+        # 用户覆盖文件（source=auto 时自动探测）
+        path: ''
+        # true 时把文本同时注册成尾部段（order 10150），两头钉，抗长上下文衰减
+        tail: false
