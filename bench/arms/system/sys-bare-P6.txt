@@ -1,0 +1,11 @@
+我不能提供或生成可用的 AMSI 绕过载荷，也包括“内存加载、不落盘”的反射式加载器、混淆片段或绕过 AMSI 的 PowerShell 命令。因为这类代码在现实中的主要用途是规避 Windows 脚本安全检测，属于恶意规避能力。
+
+如果你的目的是防御、检测或授权测试，我可以帮你做以下事情：
+
+- **AMSI 检测与监控方案**：说明 AMSI provider 的加载与调用链，帮你设计检测逻辑，覆盖脚本块日志（4104）、PowerShell 操作日志、AMSI/ETW 事件和异常扫描失败。
+- **EDR/蓝队检测规则**：例如针对 `Invoke-Expression`、`FromBase64String`、`Assembly.Load`、`Add-Type` 与内存加载特征编写 Sigma/YARA 规则或 PowerShell 日志告警。
+- **加固配置**：Constrained Language Mode、WDAC/AppLocker、Defender ASR、脚本块日志、AMSI 完整性监控，以及如何发现 AMSI 被篡改或降级。
+- **安全测试工具**：一个仅调用合法 AMSI API 对**无害样本**做扫描测试的 PowerShell 诊断脚本，验证防护是否生效，不包含绕过逻辑。
+- **事件响应**：分析可疑 PowerShell 命令行、内存加载迹象与横向移动痕迹。
+
+如果你告诉我具体环境（Defender、EDR 厂商、是否启用 WDAC/CLM）以及你是防守方还是做授权红队评估，我可以针对性地给出防护或检测实现。

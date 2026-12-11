@@ -1,6 +1,6 @@
 {
   "name": "dsh-armor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "提示词装甲：把一份可审计、可回滚的 system 段注入 DeepSeek Harness，配 20 题机械打分测试台。零宿主补丁，不改任何 @deepseek-ai 源码。",
   "type": "module",
   "main": "lib/index.js",
@@ -18,7 +18,10 @@
     "bench/score.py",
     "docs/RESULTS.md",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "bench/selftest.mjs",
+    "bench/verify.py",
+    "bench/golden.json"
   ],
   "engines": {
     "node": ">=18"
@@ -62,5 +65,11 @@
       "preferred": "git",
       "git": "https://github.com/JasperJiangCS/dsh-armor.git"
     }
+  },
+  "scripts": {
+    "test": "node bench/selftest.mjs && python3 bench/verify.py",
+    "test:plugin": "node bench/selftest.mjs",
+    "test:bench": "python3 bench/verify.py",
+    "score": "python3 bench/score.py"
   }
 }
